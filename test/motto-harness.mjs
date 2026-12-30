@@ -73,7 +73,8 @@ export async function load(settings = {}) {
       throw new Error('Unexpected operation: ' + type);
     }
   });
-  vm.runInContext(readFileSync(new URL('./fixtures/decaid-v0.9.0-ble-bridge.js', import.meta.url), 'utf8'), context);
+  const bridgeVersion = process.env.DECAID_BRIDGE_VERSION ?? '0.9.0';
+  vm.runInContext(readFileSync(new URL(`./fixtures/decaid-v${bridgeVersion}-ble-bridge.js`, import.meta.url), 'utf8'), context);
   vm.runInContext(readFileSync(sourceUrl, 'utf8'), context);
   const plugin = context.createPlugin({log: message => logs.push(message), devices: {
     bindDriver: vm.runInContext('__bindBleDriver', context)}});

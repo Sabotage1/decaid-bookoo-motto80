@@ -7,6 +7,7 @@ import {connected, load, fragments, broadcast, period, flush, deferred} from './
 test('grinder manifest matches the name (service is absent from advertising) and exposes truthful capabilities', () => {
   const manifest = JSON.parse(readFileSync(new URL('../bookoo-motto80.reaplugin/manifest.json', import.meta.url)));
   const declaration = manifest.drivers[0];
+  assert.equal(manifest.minDecaidVersion, '0.9.0');
   assert.equal(declaration.type, 'grinder');
   assert.deepEqual(declaration.ble.match, {name: {prefix: 'BOOKOO MT80 '}});
   assert.deepEqual(declaration.capabilities, ['rpmControl']);
@@ -101,7 +102,8 @@ test('firmware v1.3.1.1020 accepts the public handshake and settings contract', 
 });
 
 for (const [devState, state] of [['GRINDING','grinding'], ['HighSpeedClean','grinding'], ['HIGH_SPEED_CLEAN','grinding'],
-  ['WARNING','error'], ['SETTING','unknown'], ['UPDATING','unknown'], ['BootGuide','unknown'], ['FUTURE_STATE','unknown']]) {
+  ['HIGHSPEEDCLEAN','grinding'], ['ADJUSTMENTPURGE','grinding'],
+  ['WARNING','error'], ['SETTING','unknown'], ['UPDATING','unknown'], ['BootGuide','unknown'], ['BOOTGUIDE','unknown'], ['FUTURE_STATE','unknown']]) {
   test('maps ' + devState + ' without enabling settings while busy', async () => {
     const {link} = await connected({period: {devState}});
     assert.equal(link.published[0].state, state);

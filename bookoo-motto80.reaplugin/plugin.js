@@ -195,7 +195,7 @@ function createPlugin(host) {
       if (object(period) && typeof period.devState === "string" && period.devState.trim().length &&
           period.devState.length <= 80 && integer(period.bladeGap, 0, 999) && integer(period.grindRpm, 500, 1500)) {
         const status = period.devState.toUpperCase();
-        const snapshot = {state: status === "IDLE" ? "idle" : ["GRINDING", "HIGHSPEEDCLEAN", "HIGH_SPEED_CLEAN"].includes(status)
+        const snapshot = {state: status === "IDLE" ? "idle" : ["GRINDING", "HIGHSPEEDCLEAN", "HIGH_SPEED_CLEAN", "ADJUSTMENTPURGE"].includes(status)
           ? "grinding" : status === "WARNING" ? "error" : "unknown",
         observedSetting: String(period.bladeGap), observedRpm: period.grindRpm, rpm: period.grindRpm};
         const info = {devState: period.devState, bladeGap: period.bladeGap, grindRpm: period.grindRpm};
@@ -242,7 +242,7 @@ function createPlugin(host) {
   }
 
   return {
-    id, version: "0.1.0",
+    id, version: "0.1.1",
     onLoad(values) {
       const timeout = values && values.PacketTimeoutMs !== undefined ? values.PacketTimeoutMs : 5000;
       if (!integer(timeout, 1000, 10000)) throw failure("PacketTimeoutMs must be an integer between 1000 and 10000");

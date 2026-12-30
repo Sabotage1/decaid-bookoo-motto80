@@ -7,6 +7,11 @@ import path from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist');
 const checksums = [];
+// GitHub commit archives contain a repository wrapper. Decaid's package
+// resolver expects manifest.json and plugin.js immediately inside it.
+for (const file of ['manifest.json', 'plugin.js']) {
+  writeFileSync(path.join(root, file), readFileSync(path.join(root, 'bookoo-motto80.reaplugin', file)));
+}
 for (const folder of ['bookoo-motto80.reaplugin']) {
   const manifest = JSON.parse(readFileSync(path.join(root, folder, 'manifest.json'), 'utf8'));
   if (manifest.id !== folder || !/^\d+\.\d+\.\d+$/.test(manifest.version)) {
